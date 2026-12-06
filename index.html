@@ -37,8 +37,17 @@ header.top{display:flex;align-items:center;gap:12px;padding:calc(12px + env(safe
 .sel{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 10px;min-height:44px}
 /* estado */
 .hero{position:relative;border-radius:28px;padding:22px;color:#fff;overflow:hidden;margin-top:6px;
-background:linear-gradient(160deg,#ffb38f,#f6866a 45%,#c96d9e)}
-.hero.night{background:linear-gradient(165deg,#241c5c,#4a3c9e 60%,#6f5ccf)}
+background:linear-gradient(160deg,var(--h1,#ffb38f),var(--h2,#f6866a) 45%,var(--h3,#c96d9e))}
+.hero.night{background:linear-gradient(165deg,var(--n1,#241c5c),var(--n2,#4a3c9e) 60%,var(--n3,#6f5ccf))}
+:root[data-pal=menina]{--bg:light-dark(#fdf2f6,#1c1118);--card:light-dark(#fff,#2a1a24);--line:light-dark(#f2dbe4,#3d2733);--sl:light-dark(#d45f8c,#f49cbe);--mute:light-dark(#7d6070,#c4a3b4);
+ --h1:#f7a8c2;--h2:#e97da3;--h3:#c46a9e;--n1:#3a1835;--n2:#6a2e5d;--n3:#a04f88;--hbt:#a83a68}
+:root[data-pal=menino]{--bg:light-dark(#eff6fc,#0e1520);--card:light-dark(#fff,#172131);--line:light-dark(#d9e7f3,#26344b);--sl:light-dark(#3a80c2,#8cc4f5);--mute:light-dark(#5b6d80,#a2b6cb);
+ --h1:#93cbf1;--h2:#62a6dd;--h3:#5784cc;--n1:#0f2448;--n2:#23487e;--n3:#3c6db0;--hbt:#1f5a96}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pick label{position:relative}.pick input{position:absolute;opacity:0;width:1px;height:1px}
+.pick label>span{display:flex;align-items:center;gap:10px;min-height:56px;border:2px solid var(--line);border-radius:16px;padding:8px 12px;font-weight:700;background:var(--card)}
+.pick input:checked+span{border-color:var(--sl)}.pick input:focus-visible+span{outline:3px solid var(--sl)}
+.sw{display:flex;flex:none}.sw i{width:18px;height:18px;border-radius:50%;margin-left:-5px;border:2px solid var(--card)}.sw i:first-child{margin-left:0}
 .hero .stars{position:absolute;inset:0;opacity:0;transition:opacity .6s}
 .hero.night .stars{opacity:1}
 .hrow{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:14px;align-items:center}
@@ -47,7 +56,7 @@ background:linear-gradient(160deg,#ffb38f,#f6866a 45%,#c96d9e)}
 .sub{font-size:15px;opacity:.95}
 .ring{width:132px;height:132px}
 .hbtn{position:relative;display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
-.hbtn button{flex:1 1 140px;min-height:52px;border-radius:16px;border:0;font-weight:800;font-size:17px;background:#fff;color:#3b2f86}
+.hbtn button{flex:1 1 140px;min-height:52px;border-radius:16px;border:0;font-weight:800;font-size:17px;background:#fff;color:var(--hbt,#3b2f86)}
 .hbtn button.ghost{background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.5)}
 .feedbar{position:relative;margin-top:14px;background:rgba(255,255,255,.16);border-radius:16px;padding:10px 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .feedbar b{flex:1 1 160px}
@@ -97,7 +106,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
 .btns{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}
 .btn{flex:1 1 120px;min-height:50px;border-radius:14px;border:1px solid var(--line);background:var(--card);font-weight:800;font-size:16px}
-.btn.pri{background:var(--sl);color:#fff;border-color:var(--sl)}
+.btn.pri{background:var(--sl);color:light-dark(#fff,#12101c);border-color:var(--sl)}
 .btn.warn{color:#c0392b}
 .btn.fd{background:var(--fd);border-color:var(--fd);color:#fff}
 dialog{border:0;border-radius:24px 24px 0 0;padding:0;width:100%;max-width:640px;margin:auto auto 0;background:var(--card);color:var(--ink);max-height:92vh}
@@ -110,7 +119,7 @@ nav.tabs button[aria-current=page]{color:var(--sl)}
 nav.tabs svg{width:24px;height:24px}
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:14px;font-weight:700;opacity:0;transition:opacity .3s;pointer-events:none;z-index:20;max-width:90vw;text-align:center}
 .toast.on{opacity:1}
-.tip{background:light-dark(#efeafd,#262140);border-radius:16px;padding:14px;font-size:15px}
+.tip{background:color-mix(in srgb,var(--sl) 13%,var(--card));border-radius:16px;padding:14px;font-size:15px}
 .tip ol{margin:6px 0 0;padding-left:20px}
 .welcome{padding-top:calc(30px + env(safe-area-inset-top));padding-bottom:20px}
 .welcome h1{font-size:clamp(32px,9vw,46px);line-height:1.05;margin:16px 0 8px;text-wrap:balance}
@@ -145,6 +154,15 @@ const KEY='ninar-v1';
 let mem=null;
 const load=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.babies)){s.meds=s.meds||[];return s}}catch(e){}return mem||{babies:[],cur:null,ev:[]}};
 let S=load();S.meds=S.meds||[];
+const PK='ninar-prefs';let P={pal:'auto',theme:'auto'};try{Object.assign(P,JSON.parse(localStorage.getItem(PK))||{})}catch(e){}
+const savePrefs=()=>{try{localStorage.setItem(PK,JSON.stringify(P))}catch(e){}};
+function applyLook(){const r=document.documentElement;const b=(S.babies.find(x=>x.id===S.cur)||S.babies[0]);
+ const pal=P.pal==='auto'?(b&&b.sex==='F'?'menina':b&&b.sex==='M'?'menino':'neutro'):P.pal;
+ if(pal==='neutro')delete r.dataset.pal;else r.dataset.pal=pal;
+ if(P.theme==='auto')delete r.dataset.theme;else r.dataset.theme=P.theme;
+ const dark=P.theme==='dark'||(P.theme==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);
+ const tc={neutro:['#f6f3fb','#13111d'],menina:['#fdf2f6','#1c1118'],menino:['#eff6fc','#0e1520']}[pal];
+ const m=document.querySelector('meta[name=theme-color]');if(m)m.content=tc[dark?1:0]}
 const save=()=>{mem=S;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Atenção: este navegador não está salvando os dados')}};
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 let tab='hoje',instEv=null;
@@ -209,7 +227,7 @@ function summary(list,ds){const de=addDays(ds,1);let sl=0,night=0,naps=0,feeds=0
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)}
 
 /* ---------- telas ---------- */
-function render(){const app=$('#app');
+function render(){const app=$('#app');applyLook();
  if(!S.babies.length){$('#tabs').classList.add('hidden');app.innerHTML=welcome();bindBabyForm(null);return}
  $('#tabs').classList.remove('hidden');
  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===tab?'page':'false'));
@@ -219,7 +237,7 @@ function render(){const app=$('#app');
  ${S.babies.length>1?`<select class="sel" id="swBaby" aria-label="Trocar bebê">${S.babies.map(x=>`<option value="${esc(x.id)}"${x.id===b.id?' selected':''}>${esc(x.name)}</option>`).join('')}</select>`:''}<button class="upd" data-act="update" aria-label="Atualizar o aplicativo" title="Atualizar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button></header>`;
  app.innerHTML=head+'<main class="wrap">'+({hoje:vHoje,hist:vHist,saude:vSaude,med:vMed,bebe:vBebe}[tab])(b)+'</main>';
  const sw=$('#swBaby');if(sw)sw.onchange=()=>{S.cur=sw.value;save();render()};
- if(tab==='bebe')bindBabyForm(b);
+ if(tab==='bebe'){bindBabyForm(b);const fl=$('#fLook');if(fl)fl.onchange=()=>{const fd=new FormData(fl);P.pal=fd.get('pal');P.theme=fd.get('theme');savePrefs();applyLook();toast('Aparência atualizada')}}
  tick();
 }
 
@@ -313,8 +331,13 @@ function vBebe(b){return `<h2>Dados do bebê</h2><div class="card">${babyForm(b)
  <div class="btns"><button class="btn pri" data-act="export">Salvar cópia</button><button class="btn" data-act="import">Restaurar cópia</button></div>
  <div class="btns"><button class="btn" data-act="copy">Copiar resumo de hoje</button></div></div>
  ${installTip()}
+ <h2>Aparência</h2><div class="card"><form id="fLook"><div style="font-size:14px;color:var(--mute);margin-bottom:6px">Cores</div><div class="pick">
+ ${[['auto','Automática',['#f49cbe','#8cc4f5']],['menina','Menina',['#f7a8c2','#d45f8c']],['menino','Menino',['#93cbf1','#3a80c2']],['neutro','Neutra',['#ffb38f','#6150d8']]].map(([v,l,c])=>`<label><input type="radio" name="pal" value="${v}"${P.pal===v?' checked':''}><span><span class="sw">${c.map(x=>`<i style="background:${x}"></i>`).join('')}</span>${l}</span></label>`).join('')}</div>
+ <p class="ref" style="margin-top:6px">Automática usa rosa para menina e azul para menino, conforme o cadastro.</p>
+ <div style="font-size:14px;color:var(--mute);margin:14px 0 6px">Tema</div>${seg('theme',[['auto','Automático'],['light','Claro'],['dark','Escuro']],P.theme)}
+ <p class="ref" style="margin-top:6px">Automático segue o modo claro ou escuro do celular.</p></form></div>
  <h2>Apagar</h2><div class="card"><button class="btn warn" style="width:100%" data-act="wipe">Apagar todos os dados</button></div>
- <p class="ref">Ninar · versão 1.1. As sugestões de sono são médias gerais e não substituem a orientação do pediatra.</p>`}
+ <p class="ref">Ninar · versão 1.2. As sugestões de sono são médias gerais e não substituem a orientação do pediatra.</p>`}
 
 function installTip(){const st=window.navigator.standalone||matchMedia('(display-mode: standalone)').matches;if(st)return '';
  const ios=`<p style="margin:8px 0 0"><b>iPhone:</b> abra este endereço no <b>Safari</b>, toque em Compartilhar (quadrado com seta para cima), escolha <b>Adicionar à Tela de Início</b> e toque em <b>Adicionar</b>.</p>`;
@@ -486,6 +509,7 @@ setInterval(tick,1000);
 let lastDay=dayStart(Date.now());
 setInterval(()=>{if(dayStart(Date.now())!==lastDay){lastDay=dayStart(Date.now());if(!$('#dlg').open)render()}},60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!$('#dlg').open){S=load();render()}});
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyLook)}catch(e){}
 render();
 if('serviceWorker' in navigator&&location.protocol==='https:'){try{navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}}
 }
